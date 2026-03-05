@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT NOKADY</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+  url('1.jpg');
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+}
+
+.logo img{
+  height:70px;
+}
+
+.lang-switch button{
+  background:none;
+  border:none;
+  color:#fff;
+  margin-left:15px;
+  cursor:pointer;
+  font-weight:600;
+  opacity:.6;
+  transition:.3s;
+}
+
+.lang-switch button.active,
+.lang-switch button:hover{
+  opacity:1;
+  color:#e10600;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:120px 20px;
+}
+
+.hero h1{
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+.hero p{
+  color:#aaa;
+  margin-bottom:40px;
+  font-size:18px;
+}
+
+.btn{
+  padding:14px 30px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+  background:#e10600;
+  color:#fff;
+}
+
+.btn:hover{
+  background:#b80000;
+}
+
+/* COURSES */
+.courses{
+  padding:80px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.courses h2{
+  text-align:center;
+  margin-bottom:50px;
+  font-size:32px;
+}
+
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.course-card{
+  background:rgba(0,0,0,0.55);
+  background-size:cover;
+  background-position:center;
+  padding:25px;
+  border-radius:20px;
+  min-height:260px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:flex-start;
+  opacity:0;
+  transform:translateY(40px) scale(0.95);
+  transition: all .6s ease-in-out;
+}
+
+.course-card.visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+.course-card:hover{
+  transform:translateY(-5px) scale(1.03);
+}
+
+.course-icon{
+  width:60px;
+  height:60px;
+  object-fit:contain;
+  margin-bottom:15px;
+}
+
+.course-card h3{
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+.course-card p{
+  font-size:15px;
+  color:#ddd;
+  line-height:1.4;
+}
+
+@media(max-width:768px){
+  .hero h1{font-size:28px}
+  .header{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <img src="19.png" alt="Logo">
+  </div>
+
+  <div class="lang-switch">
+    <button onclick="setLang('ru')" id="ru">RU</button>
+    <button onclick="setLang('tm')" id="tm">TM</button>
+    <button onclick="setLang('en')" id="en">EN</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 
+    data-ru="Начни карьеру в IT с IT NOKADY"
+    data-tm="IT NOKADY bilen IT karýerany başla"
+    data-en="Start Your IT Career with IT NOKADY">
+    Начни карьеру в IT с IT NOKADY
+  </h1>
+
+  <p 
+    data-ru="Мы обучаем востребованным IT-профессиям."
+    data-tm="Biz talap edilýän IT hünärlerine öwredýäris."
+    data-en="We teach in-demand IT professions.">
+    Мы обучаем востребованным IT-профессиям.
+  </p>
+
+  <button class="btn" onclick="window.location.href='quiz.html'"
+    data-ru="Пройти тест"
+    data-tm="Testden geçmek"
+    data-en="Take the test">
+    Пройти тест
+  </button>
+</section>
+
+<!-- COURSES -->
+<section class="courses">
+  <h2
+    data-ru="Наши направления обучения"
+    data-tm="Okuw ugurlarymyz"
+    data-en="Our Courses">
+    Наши направления обучения
+  </h2>
+
+  <div class="course-grid">
+
+    <div class="course-card">
+      <img src="3.png" class="course-icon" alt="Python">
+      <h3>Python</h3>
+      <p data-ru="Изучи основы Python и создавай свои первые проекты."
+         data-tm="Python bilen esasy işleri öwrenip, öz taslamalaryňy döred."
+         data-en="Learn Python basics and create your first projects.">
+         Изучи основы Python и создавай свои первые проекты.
+      </p>
+    </div>
+
+    <div class="course-card">
+      <img src="11.png" class="course-icon" alt="C++">
+      <h3>C++</h3>
+      <p data-ru="Программирование на C++ для создания сложных приложений."
+         data-tm="C++ bilen çylşyrymly programmalary döretmek."
+         data-en="C++ programming for building complex applications.">
+         Программирование на C++ для создания сложных приложений.
+      </p>
+    </div>
+
+    <div class="course-card">
+      <img src="12.png" class="course-icon" alt="C#">
+      <h3>C#</h3>
+      <p data-ru="Разработка приложений на C# для Windows и Unity."
+         data-tm="Windows we Unity üçin C# programmalaryny ösdürmek."
+         data-en="Develop apps on C# for Windows and Unity.">
+         Разработка приложений на C# для Windows и Unity.
+      </p>
+    </div>
+
+    <div class="course-card">
+      <img src="13.png" class="course-icon" alt="Frontend">
+      <h3>Frontend</h3>
+      <p data-ru="Создавай красивые веб-интерфейсы с HTML, CSS и JS."
+         data-tm="HTML, CSS we JS bilen owadan web-interfeysler döred."
+         data-en="Create beautiful web interfaces with HTML, CSS, and JS.">
+         Создавай красивые веб-интерфейсы с HTML, CSS и JS.
+      </p>
+    </div>
+
+    <div class="course-card">
+      <img src="14.png" class="course-icon" alt="JavaScript">
+      <h3>JavaScript</h3>
+      <p data-ru="Углубленное изучение JS для динамичных веб-приложений."
+         data-tm="Dinamik web-programmalary üçin JS-i çuňňur öwren."
+         data-en="Advanced JS for dynamic web applications.">
+         Углубленное изучение JS для динамичных веб-приложений.
+      </p>
+    </div>
+
+    <div class="course-card">
+      <img src="15.png" class="course-icon" alt="Design">
+      <h3>Design</h3>
+      <p data-ru="Основы графического дизайна и UX/UI."
+         data-tm="Grafiki dizaýn we UX/UI esaslary."
+         data-en="Basics of graphic design and UX/UI.">
+         Основы графического дизайна и UX/UI.
+      </p>
+    </div>
+
+    <div class="course-card">
+      <img src="16.png" class="course-icon" alt="GameDev">
+      <h3>GameDev</h3>
+      <p data-ru="Создавай свои игры с помощью Unity и Unreal Engine."
+         data-tm="Unity we Unreal Engine bilen öz oýunlaryňy döret."
+         data-en="Create your own games with Unity and Unreal Engine.">
+         Создавай свои игры с помощью Unity и Unreal Engine.
+      </p>
+    </div>
+
+    <div class="course-card">
+      <img src="17.png" class="course-icon" alt="SysAdmin">
+      <h3>SysAdmin</h3>
+      <p data-ru="Учись управлять серверами и сетями."
+         data-tm="Serwerleri we torlary dolandyrmagy öwren."
+         data-en="Learn to manage servers and networks.">
+         Учись управлять серверами и сетями.
+      </p>
+    </div>
+
+    <div class="course-card">
+      <img src="18.png" class="course-icon" alt="Backend">
+      <h3>Backend</h3>
+      <p data-ru="Разработка серверной части и баз данных."
+         data-tm="Serwer bölegi we maglumat bazalaryny ösdürmek."
+         data-en="Backend development and databases.">
+         Разработка серверной части и баз данных.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+const buttons=document.querySelectorAll(".lang-switch button")
+
+function setLang(lang){
+  localStorage.setItem("lang",lang)
+  buttons.forEach(b=>b.classList.remove("active"))
+  document.getElementById(lang).classList.add("active")
+
+  document.querySelectorAll("[data-ru]").forEach(el=>{
+    el.innerText=el.getAttribute("data-"+lang)
+  })
+}
+
+window.onload=function(){
+  const saved=localStorage.getItem("lang")||"ru"
+  setLang(saved)
+
+  const cards=document.querySelectorAll(".course-card")
+  cards.forEach((card,i)=>{
+    setTimeout(()=>card.classList.add("visible"),i*150)
+  })
+}
+</script>
+
+</body>
+</html>

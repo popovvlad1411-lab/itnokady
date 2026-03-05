@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT NOKADY Quiz</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+padding:40px;
+font-family:'Inter',sans-serif;
+
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2000&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+color:#fff;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:40px;
+}
+
+.logo img{
+height:70px;
+cursor:pointer;
+}
+
+.lang-switch button{
+background:none;
+border:none;
+color:#fff;
+margin-left:15px;
+cursor:pointer;
+font-weight:600;
+opacity:.6;
+transition:.3s;
+}
+
+.lang-switch button.active,
+.lang-switch button:hover{
+opacity:1;
+color:#e10600;
+}
+
+.quiz-container{
+max-width:800px;
+margin:auto;
+background:rgba(0,0,0,0.5);
+padding:40px;
+border-radius:20px;
+backdrop-filter: blur(8px);
+}
+
+.progress-text{
+margin-bottom:10px;
+opacity:.8;
+font-size:14px;
+}
+
+.progress-bar{
+width:100%;
+height:6px;
+background:#333;
+border-radius:20px;
+margin-bottom:25px;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:#e10600;
+transition:0.4s;
+}
+
+h3{
+margin-bottom:20px;
+}
+
+.options button{
+display:block;
+width:100%;
+margin:8px 0;
+padding:14px;
+border:none;
+border-radius:30px;
+background:#e10600;
+color:#fff;
+font-weight:600;
+cursor:pointer;
+transition:all .25s ease;
+text-align:left;
+}
+
+.options button:hover{
+background:#b80000;
+transform:scale(1.03);
+}
+
+.options button:active{
+transform:scale(.97);
+}
+
+.result{
+text-align:center;
+margin-top:30px;
+font-size:20px;
+font-weight:600;
+}
+
+form{
+margin-top:30px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+form p{
+font-size:16px;
+color:#ccc;
+}
+
+input{
+padding:12px 20px;
+border-radius:30px;
+border:none;
+width:100%;
+max-width:400px;
+}
+
+.submit-btn{
+width:fit-content;
+padding:12px 25px;
+border-radius:30px;
+border:none;
+font-weight:600;
+background:#e10600;
+color:#fff;
+cursor:pointer;
+transition:.3s;
+}
+
+.submit-btn:hover{
+background:#b80000;
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo">
+<a href="index.html">
+<img src="19.png" alt="Logo">
+</a>
+</div>
+
+<div class="lang-switch">
+<button onclick="setLang('ru')" id="ru">RU</button>
+<button onclick="setLang('tm')" id="tm">TM</button>
+<button onclick="setLang('en')" id="en">EN</button>
+</div>
+
+</div>
+
+<div class="quiz-container">
+
+<div class="progress-text" id="progressText"></div>
+
+<div class="progress-bar">
+<div class="progress" id="progress"></div>
+</div>
+
+<h3 id="question"></h3>
+
+<div class="options" id="options"></div>
+
+<div class="result" id="result"></div>
+
+<form id="contactForm" style="display:none;">
+
+<p data-ru="Для получения результата укажите свои контакты: имя и номер телефона"
+data-tm="Netijäni almak üçin kontaktlaryňyzy: adyňyz we telefon belgiňiz görkezmeli"
+data-en="To receive your result, please provide your contacts: name and phone number">
+</p>
+
+<input type="text" id="name" placeholder="Имя / Adyňyz / Name" required>
+<input type="text" id="phone" placeholder="Номер телефона / Telefon belgiňiz / Phone number" required>
+
+<button type="submit" class="submit-btn"
+data-ru="Отправить"
+data-tm="Ugrat"
+data-en="Submit">
+Отправить
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+const questions=[
+
+{
+q:{ru:"Тебе нравится работать с цифрами?",tm:"Sanlar bilen işlemek ýaramlymy?",en:"Do you like working with numbers?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"Backend"},
+{text:{ru:"Иногда",tm:"Käwagt",en:"Sometimes"},course:"Python"},
+{text:{ru:"Не люблю",tm:"Ýok",en:"No"},course:"Design"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Frontend"}
+]
+},
+
+{
+q:{ru:"Хочешь создавать дизайн?",tm:"Dizaýn döretmegi halaýarsyňmy?",en:"Do you want to create designs?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"Design"},
+{text:{ru:"Иногда",tm:"Käwagt",en:"Sometimes"},course:"Frontend"},
+{text:{ru:"Не хочу",tm:"Ýok",en:"No"},course:"Backend"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"GameDev"}
+]
+},
+
+{
+q:{ru:"Хочешь разрабатывать игры?",tm:"Oýun döretmek isleýärsiňmi?",en:"Do you want to develop games?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"GameDev"},
+{text:{ru:"Иногда",tm:"Käwagt",en:"Sometimes"},course:"Python"},
+{text:{ru:"Не хочу",tm:"Ýok",en:"No"},course:"C++"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"C#"}
+]
+},
+
+{
+q:{ru:"Хочешь создавать веб-сайты?",tm:"Web sahypalary döretmek isleýärsiňmi?",en:"Do you want to create websites?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"Frontend"},
+{text:{ru:"Иногда",tm:"Käwagt",en:"Sometimes"},course:"JavaScript"},
+{text:{ru:"Не хочу",tm:"Ýok",en:"No"},course:"Backend"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Python"}
+]
+},
+
+{
+q:{ru:"Тебе нравится решать логические задачи?",tm:"Logika meseleleri halaýarsyňmy?",en:"Do you enjoy logical problems?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"Python"},
+{text:{ru:"Очень",tm:"Örän",en:"Very"},course:"Backend"},
+{text:{ru:"Не особо",tm:"Biraz",en:"Not really"},course:"Design"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Frontend"}
+]
+},
+
+{
+q:{ru:"Любишь ли ты творческую работу?",tm:"Döredijilikli iş halaýarsyňmy?",en:"Do you enjoy creative work?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"Design"},
+{text:{ru:"Иногда",tm:"Käwagt",en:"Sometimes"},course:"Frontend"},
+{text:{ru:"Нет",tm:"Ýok",en:"No"},course:"Backend"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Python"}
+]
+},
+
+{
+q:{ru:"Хочешь понимать как работают программы?",tm:"Programmalar nähili işleýär düşünmek isleýärsiňmi?",en:"Do you want to understand how programs work?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"Python"},
+{text:{ru:"Очень",tm:"Örän",en:"Very"},course:"C++"},
+{text:{ru:"Нет",tm:"Ýok",en:"No"},course:"Design"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Frontend"}
+]
+},
+
+{
+q:{ru:"Тебе интересны компьютеры и технологии?",tm:"Tehnologiýa gyzyklymy?",en:"Are you interested in technology?"},
+options:[
+{text:{ru:"Очень",tm:"Örän",en:"Very"},course:"Python"},
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"JavaScript"},
+{text:{ru:"Не особо",tm:"Biraz",en:"Not really"},course:"Design"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Frontend"}
+]
+},
+
+{
+q:{ru:"Хочешь управлять серверами?",tm:"Serwer dolandyrmak isleýärsiňmi?",en:"Do you want to manage servers?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"SysAdmin"},
+{text:{ru:"Иногда",tm:"Käwagt",en:"Sometimes"},course:"Backend"},
+{text:{ru:"Нет",tm:"Ýok",en:"No"},course:"Design"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Frontend"}
+]
+},
+
+{
+q:{ru:"Ты хочешь создавать игры?",tm:"Oýun döretmek isleýärsiňmi?",en:"Do you want to build games?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"GameDev"},
+{text:{ru:"Иногда",tm:"Käwagt",en:"Sometimes"},course:"C#"},
+{text:{ru:"Нет",tm:"Ýok",en:"No"},course:"Python"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Frontend"}
+]
+},
+
+{
+q:{ru:"Тебе нравится визуальная эстетика?",tm:"Grafika halaýarsyňmy?",en:"Do you like visual aesthetics?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"Design"},
+{text:{ru:"Иногда",tm:"Käwagt",en:"Sometimes"},course:"Frontend"},
+{text:{ru:"Нет",tm:"Ýok",en:"No"},course:"Backend"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Python"}
+]
+},
+
+{
+q:{ru:"Хочешь работать с веб-сайтами?",tm:"Web sahypalar bilen işlemek isleýärsiňmi?",en:"Do you want to work with websites?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"Frontend"},
+{text:{ru:"Да, программировать",tm:"Programmirlemek",en:"Programming"},course:"JavaScript"},
+{text:{ru:"Нет",tm:"Ýok",en:"No"},course:"Backend"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Python"}
+]
+},
+
+{
+q:{ru:"Тебе нравится анализировать данные?",tm:"Maglumat analiz etmek halaýarsyňmy?",en:"Do you like analysing data?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"Python"},
+{text:{ru:"Иногда",tm:"Käwagt",en:"Sometimes"},course:"Backend"},
+{text:{ru:"Нет",tm:"Ýok",en:"No"},course:"Design"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Frontend"}
+]
+},
+
+{
+q:{ru:"Ты хочешь создавать программы?",tm:"Programma döretmek isleýärsiňmi?",en:"Do you want to build software?"},
+options:[
+{text:{ru:"Да",tm:"Hawa",en:"Yes"},course:"Python"},
+{text:{ru:"Да, сложные",tm:"Çylşyrymly",en:"Complex"},course:"C++"},
+{text:{ru:"Нет",tm:"Ýok",en:"No"},course:"Design"},
+{text:{ru:"Не знаю",tm:"Bilmok",en:"Not sure"},course:"Frontend"}
+]
+},
+
+{
+q:{ru:"Почему ты выбираешь IT?",tm:"Näme üçin IT?",en:"Why do you choose IT?"},
+options:[
+{text:{ru:"Люблю технологии",tm:"Tehnologiýa",en:"Technology"},course:"Python"},
+{text:{ru:"Хочу создавать сайты",tm:"Web döretmek",en:"Websites"},course:"Frontend"},
+{text:{ru:"Люблю дизайн",tm:"Dizaýn",en:"Design"},course:"Design"},
+{text:{ru:"Люблю системы",tm:"Ulgamlar",en:"Systems"},course:"SysAdmin"}
+]
+}
+
+];
+
+let current=0;
+let scores={};
+
+const questionEl=document.getElementById("question");
+const optionsEl=document.getElementById("options");
+const progress=document.getElementById("progress");
+const progressText=document.getElementById("progressText");
+const resultEl=document.getElementById("result");
+const contactForm=document.getElementById("contactForm");
+
+function showQuestion(){
+
+if(current>=questions.length){
+
+questionEl.style.display="none";
+optionsEl.style.display="none";
+progress.style.width="100%";
+progressText.innerText="";
+
+contactForm.style.display="flex";
+return;
+
+}
+
+const q=questions[current];
+const lang=localStorage.getItem("lang")||"ru";
+
+questionEl.innerText=q.q[lang];
+optionsEl.innerHTML="";
+
+progressText.innerText=`${current+1} / ${questions.length}`;
+progress.style.width=((current)/questions.length)*100+"%";
+
+q.options.forEach(option=>{
+
+const btn=document.createElement("button");
+btn.textContent=option.text[lang];
+
+btn.onclick=()=>{
+scores[option.course]=(scores[option.course]||0)+1;
+current++;
+showQuestion();
+}
+
+optionsEl.appendChild(btn);
+
+});
+
+}
+
+function setLang(lang){
+
+localStorage.setItem("lang",lang);
+
+document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("active"));
+document.getElementById(lang).classList.add("active");
+
+document.querySelectorAll("form p").forEach(el=>{
+el.innerText=el.getAttribute("data-"+lang);
+});
+
+document.querySelectorAll(".submit-btn").forEach(btn=>{
+btn.innerText=btn.getAttribute("data-"+lang);
+});
+
+showQuestion();
+
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+setLang(localStorage.getItem("lang")||"ru");
+});
+
+contactForm.onsubmit=function(e){
+
+e.preventDefault();
+
+const name=document.getElementById("name").value;
+const bestCourse=Object.keys(scores).reduce((a,b)=>scores[b]>scores[a]?b:a,"Python");
+const lang=localStorage.getItem("lang")||"ru";
+
+const text={
+ru:`Спасибо, ${name}! 🎉 Тебе подходит: ${bestCourse}. Вы получаете одно пробное занятие в IT NOKADY! Наш менеджер с вами свяжется!`,
+tm:`Sag boluň, ${name}! 🎉 Siziň üçin laýyk: ${bestCourse}. IT NOKADY-den synag sapagy gazanýarsyňyz!`,
+en:`Thank you, ${name}! 🎉 Your best match: ${bestCourse}. You get one trial lesson from IT NOKADY!`
+};
+
+resultEl.innerHTML=`<strong>${text[lang]}</strong>`;
+contactForm.style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
